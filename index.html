@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thand Saathi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BACKGROUND SCENE -->
+  <div class="scene" aria-hidden="true">
+    <div class="lights" id="lights"></div>
+    <div class="snow" id="snow"></div>
+    <div class="ground-back"></div>
+    <div class="ground"></div>
+    <div class="trees-left">🌲🌲🌲</div>
+    <div class="corner-snowman"><span class="sm">⛄</span></div>
+    <div class="trees-right">🌲🏡🌲🌲</div>
+  </div>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <h1>🧥 Thand Saathi</h1>
+      <p>Sardi mein aapka saathi: mausam dekho, sahi kapde pehno, healthy raho!</p>
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search">
+      <div class="search-box">
+        <input type="text" id="cityInput" autocomplete="off" placeholder="Apne shehar ka naam likho (jaise Pune)">
+        <div id="suggest" class="suggest hidden"></div>
+      </div>
+      <button id="checkBtn">Mausam dekho</button>
+    </div>
+
+    <div class="main">
+
+      <!-- LEFT: MAUSAM -->
+      <div id="result"></div>
+
+      <!-- RIGHT: CARDS + CHUNA HUA SECTION -->
+      <div class="right">
+
+        <!-- 3 FEATURE CARDS -->
+        <div id="welcome" class="welcome">
+          <button class="feature" data-go="outfitSection">
+            <span>👕</span>
+            <b>Outfit Planner</b>
+            <small>Mausam ke hisaab se kya pehnein</small>
+          </button>
+          <button class="feature" data-go="skinSection">
+            <span>🧴</span>
+            <b>Skin Care</b>
+            <small>Aapki skin ka winter routine</small>
+          </button>
+          <button class="feature" data-go="festSection">
+            <span>🎉</span>
+            <b>Festival Planner</b>
+            <small>Budget mein tyohaar ka plan</small>
+          </button>
+        </div>
+
+        <div id="hint" class="section hint hidden"></div>
+
+        <!-- OUTFIT PLANNER -->
+        <div id="outfitSection" class="section hidden">
+          <h2>👕 Outfit Planner</h2>
+          <p>Batao kahan aur kab ja rahe ho, hum mausam ke hisaab se kapde batayenge.</p>
+
+          <p><b>1. Kahan ja rahe ho?</b></p>
+          <select id="whereGo">
+            <option value="college">🎒 College / office</option>
+            <option value="walk">🏃 Walk / gym</option>
+            <option value="bike">🛵 Bike / scooter par</option>
+            <option value="party">🎉 Party / bahar ghoomna</option>
+          </select>
+
+          <p><b>2. Kab?</b></p>
+          <select id="whenGo">
+            <option value="subah">🌅 Subah</option>
+            <option value="dopahar">☀️ Dopahar</option>
+            <option value="raat">🌙 Raat</option>
+          </select>
+          <br><br>
+
+          <button id="outfitBtn">Mera outfit batao</button>
+          <div id="outfitResult"></div>
+        </div>
+
+        <!-- SKIN CARE -->
+        <div id="skinSection" class="section hidden">
+          <h2>🧴 Apni skin ka winter routine banao</h2>
+          <p>2 sawaalon ka jawab do, hum aapke liye routine banayenge.</p>
+
+          <p><b>1. Aapki skin kaisi hai?</b></p>
+          <select id="skinType">
+            <option value="">-- Chuno --</option>
+            <option value="dry">Dry (sookhi, khinchi hui)</option>
+            <option value="oily">Oily (chikni, chamakti)</option>
+            <option value="normal">Normal</option>
+            <option value="sensitive">Sensitive (jaldi laal ya khujli)</option>
+          </select>
+
+          <p><b>2. Sardi mein kya mehsoos ho raha hai?</b> (ek se zyada chun sakte ho)</p>
+          <label><input type="checkbox" class="concern" value="dryness"> Rukhapan</label><br>
+          <label><input type="checkbox" class="concern" value="itching"> Khujli</label><br>
+          <label><input type="checkbox" class="concern" value="lips"> Phate hont</label><br>
+          <label><input type="checkbox" class="concern" value="redness"> Laali ya jalan</label><br><br>
+
+          <button id="skinBtn">Mera routine dikhao</button>
+          <div id="skinResult"></div>
+        </div>
+
+        <!-- FESTIVAL PLANNER -->
+        <div id="festSection" class="section hidden">
+          <h2>🎉 Festival Planner</h2>
+          <p>Tyohaar chuno, aur hum aapke budget mein plan banayenge!</p>
+
+          <p><b>1. Kaunsa tyohaar?</b></p>
+          <select id="festival">
+            <option value="">-- Chuno --</option>
+            <option value="christmas">🎄 Christmas</option>
+            <option value="newyear">🎆 New Year</option>
+            <option value="sankranti">🪁 Makar Sankranti</option>
+          </select>
+
+          <p><b>2. Kahan manana hai?</b></p>
+          <select id="place">
+            <option value="ghar">🏠 Ghar par</option>
+            <option value="bahar">🚗 Bahar</option>
+          </select>
+
+          <p><b>3. Budget kitna hai? (₹ mein)</b></p>
+          <input type="number" id="budget" placeholder="Jaise 2000">
+          <br><br>
+
+          <button id="festBtn">Mera plan banao</button>
+          <div id="festResult"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE: THANDU -->
+  <div class="guide">
+    <div class="bubble" id="bubble"></div>
+    <div class="guide-face" id="guideFace">🧒🧣🎒</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
