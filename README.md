@@ -28,6 +28,8 @@ The website is in **Hinglish**, made for everyday Indian users.
 - ☁️ **Save across devices:** use AWS Lambda and DynamoDB so users can save their skin routine and favourite cities and see them on any device
 - 🌫️ **Fog and air quality alerts:** warnings for heavy fog and poor air quality, which are common in Indian winters
 - 🔔 **Morning reminders:** a daily "what to wear today" notification before you leave home
+- 🤖 **AI chat with Thandu:** use Amazon Bedrock so users can ask Thandu any winter question, like "Is it safe to go for a morning walk today?", and get a friendly answer
+- 🧠 **AI weather insights:** use AI to turn the raw weather data into smart, personal advice and short summaries for the whole day
 
 ## Tech
 HTML, CSS and JavaScript (no framework). Weather data from the free Open-Meteo Geocoding and Forecast APIs.
